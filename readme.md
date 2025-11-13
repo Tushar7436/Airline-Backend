@@ -15,16 +15,14 @@ A comprehensive microservices-based airline booking system built with Node.js an
 
 This airline booking system is designed as a distributed microservices architecture to handle:
 - High-volume flight searches (more than standard bookings)
-- Scalable booking management for 1,00,000+ total users
-- Peak loads of 1,00,000 bookings per quarter
-- Daily peaks of 100 bookings
+- Scalable booking management 
 - Reliable payment processing
 - Auto-scaling capabilities for 3x traffic spikes
 
 ## 🏗️ System Architecture
 
 ### Service Flow Diagram
-![Service Architecture](path/to/service-flow-image.png)
+![Service Architecture](./Flow.png)
 
 The system follows a microservices architecture with the following components:
 
@@ -46,23 +44,15 @@ The system follows a microservices architecture with the following components:
 - Message Queues (Pub/Sub pattern)
 
 ### Backend Code Structure
-![Code Structure](path/to/code-structure-image.png)
+![Code Structure](./Backend-Strucuture-Flow.png)
 
-The backend follows a layered architecture:
-```
-src/index.js → /api → app.use('/api', apiRoutes)
-                  ↓
-            ROUTES/index.js → /v1 & /v2 (v1/index.js, v2/index.js)
-                  ↓
-            middleware → Controllers → services → Repositories → Models → Migrations/Database
-```
 
 ## 📊 Non-Functional Requirements
 
 - **Search Optimization**: Expect more flight searches than bookings
 - **Reliability**: High system reliability for booking operations
-- **User Capacity**: Support for 1,00,000 total users
-- **Booking Volume**: Handle 1,00,000 bookings per quarter
+- **User Capacity**: Support for multiple total users
+- **Booking Volume**: Can Handle 1,00,000 bookings per quarter
 - **Peak Load**: Process up to 100 bookings per day during peak times
 - **Payment Integrity**: Ensure payment process cannot be altered mid-transaction
 - **Auto-Scaling**: System must auto-scale to handle 3x traffic increases
@@ -70,16 +60,17 @@ src/index.js → /api → app.use('/api', apiRoutes)
 ## 🚀 Services
 
 ### 1. API Gateway
-**Repository**: [Link to API Gateway Repo]
+**Repository**: [[Link to API Gateway Repo](https://github.com/Tushar7436/API-Gateway)]
 
 The entry point for all client requests, handling:
 - Request routing to appropriate microservices
 - Authentication and authorization
 - Rate limiting and throttling
+- Added Proxy 
 - Request/response transformation
 
 ### 2. Search Service
-**Repository**: [Link to Search Service Repo]
+**Repository**: [[Link to Flight Service Repo](https://github.com/Tushar7436/Flight-Service)]
 
 Handles flight search operations:
 - Flight availability queries
@@ -88,18 +79,17 @@ Handles flight search operations:
 - Optimized for high-volume read operations
 
 ### 3. Booking Service
-**Repository**: [Link to Booking Service Repo]
+**Repository**: [[Link to Booking Service Repo](https://github.com/Tushar7436/Flight-Booking-Service)]
 
 Manages the booking lifecycle:
 - Booking creation and management
 - Payment processing integration
 - Seat reservation
 - Booking confirmation
-- Booking history and management
 - Publishes events to message queues
 
 ### 4. Notification Service
-**Repository**: [Link to Notification Service Repo]
+**Repository**: [[Link to Notification Service Repo](https://github.com/Tushar7436/Airline-Notification-Service)]
 
 Handles all user communications:
 - Booking confirmations
@@ -107,15 +97,6 @@ Handles all user communications:
 - Flight updates and alerts
 - Email and SMS notifications
 - Subscribes to message queue events
-
-### 5. Orchestrator Service
-**Repository**: [Link to Orchestrator Repo]
-
-Coordinates complex workflows:
-- Multi-service transaction management
-- Service-to-service communication
-- Workflow orchestration
-- Fallback and retry logic
 
 ## 🛠️ Backend Code Structure
 
@@ -149,11 +130,10 @@ Each service follows a consistent layered architecture:
 1. Clone the repositories:
 ```bash
 # Clone all service repositories
-git clone [API Gateway Repo URL]
-git clone [Search Service Repo URL]
-git clone [Booking Service Repo URL]
-git clone [Notification Service Repo URL]
-git clone [Orchestrator Repo URL]
+git clone https://github.com/Tushar7436/API-Gateway
+git clone https://github.com/Tushar7436/Flight-Service
+git clone https://github.com/Tushar7436/Flight-Booking-Service
+git clone https://github.com/Tushar7436/Airline-Notification-Service
 ```
 
 2. Install dependencies for each service:
@@ -178,53 +158,12 @@ npm run migrate
 npm start
 ```
 
-### Running with Docker
-```bash
-docker-compose up
-```
 
 ## 💻 Technologies Used
 
 - **Runtime**: Node.js
 - **Framework**: Express.js
-- **Database**: MySQL/PostgreSQL
+- **Database**: MySQL
 - **ORM**: Sequelize
-- **Message Queue**: RabbitMQ/Apache Kafka
-- **Caching**: Redis
-- **API Documentation**: Swagger/OpenAPI
+- **Message Queue**: RabbitMQ
 - **Authentication**: JWT
-- **Load Balancing**: Nginx
-- **Containerization**: Docker
-- **Orchestration**: Kubernetes (optional)
-
-## 📚 API Documentation
-
-API documentation for each service is available at:
-- API Gateway: `http://localhost:3000/api-docs`
-- Search Service: `http://localhost:3001/api-docs`
-- Booking Service: `http://localhost:3002/api-docs`
-- Notification Service: `http://localhost:3003/api-docs`
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 👥 Team
-
-[Add your team information here]
-
-## 📞 Support
-
-For support, email [your-email] or open an issue in the respective repository.
-
----
-
-**Note**: Replace the placeholder links and paths with actual repository URLs and image paths before deploying this README.
